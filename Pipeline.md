@@ -1,0 +1,1 @@
+This page describes the Joshua pipeline script, which runs the complete machine translation pipeline for Joshua, from data preparation to the production of a BLEU score.
