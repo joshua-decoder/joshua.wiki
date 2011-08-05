@@ -1,1 +1,5 @@
 Welcome to the joshua wiki!
+
+[Chris Callison-Burch](http://www.cs.jhu.edu/~ccb/joshua/index.html) provides a step-by-step guide for manually walking through the steps of the Joshua pipeline.
+
+[This page](https://github.com/joshua-decoder/joshua/wiki/Pipeline) documents the Joshua pipeline.pl script, which provides parameterized black-box access to running the complete Joshua pipeline.
