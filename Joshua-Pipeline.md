@@ -1,6 +1,6 @@
 This page describes the Joshua pipeline script, which runs the complete machine translation pipeline for Joshua, from data preparation to testing and evaluation with BLEU.
 
-The entry point for the pipeline is the scripts =$JOSHUA/scripts/training/pipeline.pl=, which is designed in the spirit of Moses' =train-model.pl= (formerly =train-factored-phrase-model.perl=).  The script:
+The entry point for the pipeline is the scripts `$JOSHUA/scripts/training/pipeline.pl`, which is designed in the spirit of Moses' `train-model.pl` (formerly `train-factored-phrase-model.perl`).  The script:
 
 - Runs the complete pipeline from start (training corpus normalization and tokenization) to finish (producing a BLEU score on a test set).
 
