@@ -157,6 +157,10 @@ sentence are provided on a line, source language first, e.g.,
     Provide the maximum heap size for the hadoop instances used to
     learn the grammar in Thrax.
 
+- `--jobs N`
+
+    The number of parallel Joshua decoders to start (via qsub, by default) when decoding a input file, during both tuning and decoding.
+
 - `--qsub-args "ARGS"`
 
     Provide the specified qsub arguments to the Joshua decoder command.  Only used if the Joshua decoder_command file contains the appropriate template variable (see the TEMPLATES section below).
@@ -197,17 +201,17 @@ A few pieces of the pipeline are subject to enough variation across runs and acr
 
 The default configuration file is the following, located in `$JOSHUA/scripts/training/templates/mert/decoder_command.qsub`.  It can be overridden with the --decoder_command flag.
 
-    cat <INPUT> | awk 'BEGIN { num = 0 } {print "<seg id=\"" num "\">" $0 "</seg>";\
- num++}' | <JOSHUA>/scripts/training/parallelize/parallelize.pl -j <NUMJOBS> -m\
- --qsub-args '<QSUB_ARGS>' -- java -Xmx<MEM> -Djava.library.path=<JOSHUA>/lib -\
-Dfile.encoding=utf8 -cp <JOSHUA>/bin/:<JOSHUA>/lib/thrax.jar joshua.decoder.Jos\
-huaDecoder <CONFIG> > <OUTPUT> 2> <LOG>
+    cat <INPUT> | awk 'BEGIN { num = 0 } {print "<seg id=\"" num "\">" $0 "</seg>"; \
+    num++}' | <JOSHUA>/scripts/training/parallelize/parallelize.pl -j <NUMJOBS> -m \
+    --qsub-args '<QSUB_ARGS>' -- java -Xmx<MEM> -Djava.library.path=<JOSHUA>/lib \
+    -Dfile.encoding=utf8 -cp <JOSHUA>/bin/:<JOSHUA>/lib/thrax.jar \
+    joshua.decoder.JoshuaDecoder <CONFIG> > <OUTPUT> 2> <LOG>
 
 In addition, if --jobs is set to 1, the following template (located at `$JOSHUA/scripts/training/templates/mert/decoder_command.sequential`) is selected instead:
 
-    cat <INPUT> | java -Xmx<MEM> -Djava.library.path=<JOSHUA>/lib -Dfile.encoding=u\
-tf8 -cp <JOSHUA>/bin/:<JOSHUA>/lib/thrax.jar joshua.decoder.JoshuaDecoder <CONF\
-IG> > <OUTPUT> 2> <LOG>
+    cat <INPUT> | java -Xmx<MEM> -Djava.library.path=<JOSHUA>/lib \
+    -Dfile.encoding=utf8 -cp <JOSHUA>/bin/:<JOSHUA>/lib/thrax.jar joshua.decoder.JoshuaDecoder \
+    <CONFIG> > <OUTPUT> 2> <LOG>
 
 ## COMMON USE CASES AND PITFALLS 
 
