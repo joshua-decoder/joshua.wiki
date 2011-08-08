@@ -4,7 +4,7 @@ The entry point for the pipeline is the scripts `$JOSHUA/scripts/training/pipeli
 
 - Runs the complete pipeline from start (training corpus normalization and tokenization) to finish (producing a BLEU score on a test set).
 
-- Caches pipeline results (based on file contents, not file existence or timestamps), so the pipeline can be debugged or shared across similar runs with (almost) no time spent recomputing expensive steps.
+- Caches the results of intermediate steps (based on file contents, not file existence or timestamps), so the pipeline can be debugged or shared across similar runs with (almost) no time spent recomputing expensive steps.
  
 - Can jump into the pipeline at any of a set of predefined points.
 
@@ -12,9 +12,7 @@ The entry point for the pipeline is the scripts `$JOSHUA/scripts/training/pipeli
 
 ## QUICK START
 
-1. See [the INSTALL file](https://github.com/joshua-decoder/joshua/blob/master/scripts/training/INSTALL) to setup the pipeline.  If Joshua is
-   installed, this is mostly a matter of making sure that a few
-   dependencies are available and environment variables defined.
+1. See [the INSTALL file](https://github.com/joshua-decoder/joshua/blob/master/scripts/training/INSTALL) to setup the pipeline.  If Joshua is installed, this is mostly a matter of making sure that a few environment variables are correctly defined.
 
 2. Prepare your data.  The pipeline script needs to be told where to find the raw training, tuning, and test data.  A good convention is to place these files in a data/ subdirectory of your run's working directory.  The expected format (for each of training, tuning, and test) is a pair of files that share a common path prefix and are distinguished by their extension:
 
@@ -26,7 +24,7 @@ The entry point for the pipeline is the scripts `$JOSHUA/scripts/training/pipeli
              test.[SOURCE]
              test.[TARGET]
 
-    These files should be parallel at the sentence level, with one sentence per line, should be in UTF-8, and should be untokenized (tokenization occurs in the pipeline).  [TARGET] and [SOURCE] denote variables that should be replaced with the actual target and source language abbreviations (e.g., "cz" and "en").
+    These files should be parallel at the sentence level (with one sentence per line), should be in UTF-8, and should be untokenized (tokenization occurs in the pipeline).  [TARGET] and [SOURCE] denote variables that should be replaced with the actual target and source language abbreviations (e.g., "cz" and "en").
    
 3. Run the pipeline.  The following is the minimal invocation to run the complete pipeline:
 
@@ -37,116 +35,110 @@ The entry point for the pipeline is the scripts `$JOSHUA/scripts/training/pipeli
            --source [SOURCE]                  \
            --target [TARGET]
 
-    Note the correspondence between the files in the data/ subdirectory and the (This assumes that a subdirectory data/ exists in the current directory, that you are translating from a language identified by the "ur" extension to a language identified by the "en" extension, that the training data can be found at data/train.en and data/train.ur, and so on).
+    The --corpus, --tune, and --test flags define file prefixes that are concatened with the language extensions given by --target and --source.  Note the correspondences with the files created in step (2) above.  The prefixes can be either absolute or relative pathnames.  This particular invocation assumes that a subdirectory data/ exists in the current directory, that you are translating from a language identified by the [SOURCE] extension to a language identified by the [TARGET] extension, that the training data can be found at data/train.en and data/train.ur, and so on).
 
-    The --corpus, --tune, and --test flags define file prefixes that are concatened with the language extensions given by --target and --source.  The prefixes can be either absolute or relative pathnames. 
-     
-This will run the complete pipeline, producing BLEU scores at the end.  The next section describes further available command-line options.
+Assuming no problems arise, this command will run the complete pipeline, producing BLEU scores at the end.  The next section describes further available command-line options.
 
 ## COMPLETE LIST OF COMMAND-LINE OPTIONS
 
-`pipeline.pl`
+    pipeline.pl
 
-- --rundir DIR
+- `--rundir DIR`
 
-    Place all files beneath the specified directory.  The default is
-    the current directory.
+    Place all files beneath the specified directory.  The default is the current directory.
 
--  --first-step STEP
-   --last-step STEP
+- `--first-step STEP`
+- `--last-step STEP`
   
     Allows starting and stopping at at of the following steps: 
 
-	- ALIGN (alignment of the training data)
-	- PARSE (parsing of the target side for SAMT grammar extraction)
-	- THRAX (grammar extraction)
-	- MERT (tuning)
-	- TEST (decoding a test set)
+    - ALIGN (alignment of the training data)
+    - PARSE (parsing of the target side for SAMT grammar extraction)
+    - THRAX (grammar extraction)
+    - MERT (tuning)
+    - TEST (decoding a test set)
 
--  --source SOURCE
-   --target TARGET
+- `--source SOURCE`
+- `--target TARGET`
 
-    Specifies the source and target languages.
+    Specifies the source and target language extensions.  
 
--  --corpus CORPUS
+- `--corpus CORPUS1`
+- `[--corpus CORPUS2]`
+- `[...]`
 
-    Specifies a file prefix for a training corpus.  When running the
-    full script, any number of flags can be provided; the training
-    corpora are all concatenated together for alignment and grammar
-    extraction.  When skipping steps, only a single corpus can be
-    provided (so you must do the concatenation yourself, if you so
-    need). 
+    Specifies a file prefix for a training corpus.  If this flag is found multiples times, the corpora are all concatenated together for alignment and grammar extraction.  The use of multiple `--corpora` flags is only supported when running the script from the beginning; if you are skipping steps, only a single corpus can be provided (so you must do the concatenation yourself, if you so need). 
 
-   --tune PREFIX
-   --test PREFIX
+- `--tune PREFIX`
+- `--test PREFIX`
   
     Specify file prefixes for tuning and test data.  Unlike --corpus,
     only one instance each of --tune or --test is allowed (if you
     provide multiple ones, only the last value is used).
 
--   --type {hiero,samt}
+- `--type {hiero,samt}`
 
     Whether to learn a Hiero or SAMT grammar.  The default is Hiero.
 
--  --alignment FILE
+- `--alignment FILE`
 
     Provide an alignment for the training data.  The format is the
-    standard format where 0-indexed many-many alignment pairs for a
-    sentence are provided on a line, source language first, e.g.,
+standard format where 0-indexed many-many alignment pairs for a
+sentence are provided on a line, source language first, e.g.,
 
     0-0 0-1 1-2 1-7 ...
 
-	This value is required if you are skipping the alignment step.
+    This value is required if you are skipping the alignment step.
 
--  --mbr [default]
--  --nombr
+-  `--mbr [default]`
+-  `--nombr`
 
     Do (not) do MBR reranking of the n-best output of the test data.
 
--  --lmfile FILE
+-  `--lmfile FILE`
 
     Use the specified file as the language model for decoding (for
-    both tuning and decoding of the test set).  If not provided, a
+    both tuning and decoding of the test set).  If not provided,
     SRILM is used to build a Kneser-Ney interpolated 5-gram language
     model from the target side of the training data.
 
--  --filter-lm [default]
--  --no-filter-lm
+-  `--filter-lm [default]`
+-  `--no-filter-lm`
 
     Use Kenneth Heafield's "filter" program to filter the language
     model to the training data.  This is only available if a training
     corpus was provided.
 
--  --maxlen LEN [default=50]
+- `--maxlen LEN [default=50]`
 
     Remove parallel sentences from the training data that are longer
     than this length (on either side).
 
--  --grammar FILE
+- `--grammar FILE`
 
     Use the specified grammar instead of learning one with Thrax.
 
--  --joshua-config TEMPLATE
+- `--joshua-config TEMPLATE`
 
     Use the specified file as the Joshua config file instead of the
     default template.  This file is a template into which are
     substituted run-specific information; see the TEMPLATE section
     below for more information.
 
--  --decoder-command TEMPLATE
+- `--decoder-command TEMPLATE`
 
     Use the specified file as the decoding command.  This file is a
     template into which are substituted run-specific information; see
     the TEMPLATE section below for more information.
 
--  --thrax-conf FILE
+- `--thrax-conf FILE`
 
-    Use the provided Thrax configuration file instead of the default.
+    Use the provided Thrax configuration file instead of the (grammar-specific) default.
 
--  --no-subsample [default]
--  --subsample
+- `--no-subsample [default]`
+- `--subsample`
 
-	Subsampling is a means of throwing away a portion of the training
+    Subsampling is a means of throwing away a portion of the training
     data by only retaining sentence pairs that appear relevant to the
     tuning and development data.  This makes the pipeline run
     significantly faster (particularly alignment), and often comes at
@@ -154,20 +146,20 @@ This will run the complete pipeline, producing BLEU scores at the end.  The next
     works by comparing the training data to the tuning and test sets
     passed in with --tune and --test.
 
--  --joshua-mem MEM [3100m]
+- `--joshua-mem MEM [3100m]`
 
     Provide the maximum heap size available to instances of the Joshua
     decoder.  Uses Java notation (the value here is passed to Java's
     -Xmx flag).
 
--  --hadoop-mem MEM [8g]
+- `--hadoop-mem MEM [4g]`
 
     Provide the maximum heap size for the hadoop instances used to
     learn the grammar in Thrax.
 
--  --qsub-args "ARGS"
+- `--qsub-args "ARGS"`
 
-    Provide the specified qsub arguments to the Joshua decoder command.
+    Provide the specified qsub arguments to the Joshua decoder command.  Only used if the Joshua decoder_command file contains the appropriate template variable (see the TEMPLATES section below).
 
 ## STEPS
 
