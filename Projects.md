@@ -23,3 +23,6 @@
 
 - Integrate Thrax into the Joshua codebase
    - If possible, re-use portions of the code that should be shared, like a Rule class.
+
+- Implement PRO for parameter tuning
+   - Make it modular so that any evaluation metric can be used similar to our Z-MERT implementation 
