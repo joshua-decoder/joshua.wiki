@@ -47,3 +47,7 @@
         - Where should oracle be located?  Not the top-level, presumably. 
    - Better high-level organization of code
         - Rename the packages to have functional names?  Decode, Tune, Preprocess?
+
+- Subsampling 
+   - Experiment with the subsampler to make sure it doesn't change translation performance too much
+   - Reuse the joshua.corpus classes instead of having redundant ones for the subsampler.
