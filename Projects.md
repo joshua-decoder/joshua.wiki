@@ -21,4 +21,5 @@
    - Integrate a transliteration module into the code
    - Include instructions on how to give OOVs a good non-terminal 
 
-
+- Integrate Thrax into the Joshua codebase
+   - If possible, re-use portions of the code that should be shared, like a Rule class.
