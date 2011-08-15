@@ -30,3 +30,5 @@
 - Data distributed with code
    - Look over the example folders and see if any of them are worth keeping 
    - Include some good sample data with the distribution that people can use to run the system on initially
+
+- Change LICENSE to BSD
