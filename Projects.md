@@ -32,3 +32,18 @@
    - Include some good sample data with the distribution that people can use to run the system on initially
 
 - Change LICENSE to BSD
+   - Fix across all of the files
+
+- General code clean-up
+   - Delete packages that are no longer used
+        - all of the suffix-array-based grammar extraction code
+        - aligner
+        - prefix_tree
+        - bloomfilter_lm
+        - distributed_lm
+        - buildin_lm
+   - Fold together redundant code
+        - Should the lattice package be at joshua.lattice or somewhere else?
+        - Where should oracle be located?  Not the top-level, presumably. 
+   - Better high-level organization of code
+        - Rename the packages to have functional names?  Decode, Tune, Preprocess?
