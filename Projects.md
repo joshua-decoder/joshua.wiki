@@ -15,3 +15,10 @@
    - get rid of SRILM
 
 - Pruning: we should be able to prune simply by specifying a pop-limit on cube growing
+
+- OOVs: better handling for handling OOV words. 
+   - Allow users to specify the behavior for OOVs (pass through as-is, delete, transliterate)
+   - Integrate a transliteration module into the code
+   - Include instructions on how to give OOVs a good non-terminal 
+
+
