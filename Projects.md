@@ -1,20 +1,16 @@
 ## Projects
 
-- ✓ Fix multithreaded Joshua (sentences should be placed in a queue that threads pop and deposit somewhere; deposits would then be assembled sequentially) --- currently on the fix_threads branch
-
-- ✓ Clean up the input handling routines (HackishSegmentParser, SAXSegmentParser, PlainSegmentParser)
-
-- ✓ Configuration parameters should be overridable from the command line.  This is especially true of runtime related parameters such as the number of threads.
-   - ✓ Rudimentary support has been added for -threads...
-   - ✓ ...but it should be rewritten in a more general fashion: (1) load the configuration file, then (2) process command line arguments and let anything be overridden.
-
 - Fix KenLM integration
    - KenLM typically scores between 0.5 and 1.0 BLEU points less than SRILM using the same model
    - fix the vocabulary mapping
    - use a proper UNK
    - get rid of SRILM
 
-- Pruning: we should be able to prune simply by specifying a pop-limit on cube growing
+- clean up the chart code
+   - control pruning with a cell-level cube pruning pop limit instead of the various thresholds
+   - clean up code in [CubePruneCombiner.java](https://github.com/joshua-decoder/joshua/blob/master/src/joshua/decoder/chart_parser/CubePruneCombiner.java)
+      - cell signatures on `CubePruneState` should be something quicker to compute than a string
+   - Hash cells instead of creating a complete 2d grid in [Chart.java](https://github.com/joshua-decoder/joshua/blob/master/src/joshua/decoder/chart_parser/Chart.java)
 
 - OOVs: better handling for handling OOV words. 
    - Allow users to specify the behavior for OOVs (pass through as-is, delete, transliterate)
