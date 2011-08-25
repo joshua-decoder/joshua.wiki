@@ -1,7 +1,5 @@
 ## Projects
 
-- get rid of SRILM
-
 - clean up the chart code
    - control pruning with a cell-level cube pruning pop limit instead of the various thresholds
    - clean up code in [CubePruneCombiner.java](https://github.com/joshua-decoder/joshua/blob/master/src/joshua/decoder/chart_parser/CubePruneCombiner.java)
@@ -32,7 +30,7 @@
         - aligner
         - prefix_tree
         - bloomfilter_lm
-        - distributed_lm
+        - ✓ distributed_lm
         - buildin_lm
    - Fold together redundant code
         - Should the lattice package be at joshua.lattice or somewhere else?
@@ -58,3 +56,6 @@
    - ✓ KenLM typically scores between 0.5 and 1.0 BLEU points less than SRILM using the same model
    - ✓ fix the vocabulary mapping
    - ✓ use a proper UNK
+
+- ✓ get rid of SRILM
+
