@@ -1,7 +1,7 @@
 ## Projects
 
 - clean up the chart code
-   - control pruning with a cell-level cube pruning pop limit instead of the various thresholds
+   - ✓ control pruning with a cell-level cube pruning pop limit instead of the various thresholds
    - clean up code in [CubePruneCombiner.java](https://github.com/joshua-decoder/joshua/blob/master/src/joshua/decoder/chart_parser/CubePruneCombiner.java)
       - cell signatures on `CubePruneState` should be something quicker to compute than a string
    - Hash cells instead of creating a complete 2d grid in [Chart.java](https://github.com/joshua-decoder/joshua/blob/master/src/joshua/decoder/chart_parser/Chart.java)
