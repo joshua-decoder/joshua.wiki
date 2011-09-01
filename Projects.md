@@ -7,7 +7,9 @@
       - more could be done on this; in particular, it hasn't been implemented for beam and threshold pruning
    - Hash cells instead of creating a complete 2d grid in [Chart.java](https://github.com/joshua-decoder/joshua/blob/master/src/joshua/decoder/chart_parser/Chart.java)
 
-- get rid of the java logging facility in favor of something that looks nicer
+- clean up joshua's logging output
+
+- simplify joshua invocation
 
 - OOVs: better handling for handling OOV words. 
    - Allow users to specify the behavior for OOVs (pass through as-is, delete, transliterate)
