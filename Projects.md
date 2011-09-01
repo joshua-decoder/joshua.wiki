@@ -2,9 +2,12 @@
 
 - clean up the chart code
    - ✓ control pruning with a cell-level cube pruning pop limit instead of the various thresholds
-   - clean up code in [CubePruneCombiner.java](https://github.com/joshua-decoder/joshua/blob/master/src/joshua/decoder/chart_parser/CubePruneCombiner.java)
-      - cell signatures on `CubePruneState` should be something quicker to compute than a string
+   - ✓ clean up code in [CubePruneCombiner.java](https://github.com/joshua-decoder/joshua/blob/master/src/joshua/decoder/chart_parser/CubePruneCombiner.java)
+      - ✓ cell signatures on `CubePruneState` should be something quicker to compute than a string
+      - more could be done on this; in particular, it hasn't been implemented for beam and threshold pruning
    - Hash cells instead of creating a complete 2d grid in [Chart.java](https://github.com/joshua-decoder/joshua/blob/master/src/joshua/decoder/chart_parser/Chart.java)
+
+- get rid of the java logging facility in favor of something that looks nicer
 
 - OOVs: better handling for handling OOV words. 
    - Allow users to specify the behavior for OOVs (pass through as-is, delete, transliterate)
