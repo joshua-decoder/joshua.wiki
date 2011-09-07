@@ -4,7 +4,7 @@
    - ✓ control pruning with a cell-level cube pruning pop limit instead of the various thresholds
    - ✓ clean up code in [CubePruneCombiner.java](https://github.com/joshua-decoder/joshua/blob/master/src/joshua/decoder/chart_parser/CubePruneCombiner.java)
       - ✓ cell signatures on `CubePruneState` should be something quicker to compute than a string
-      - more could be done on this; in particular, it hasn't been implemented for beam and threshold pruning
+      - ✓ more could be done on this; in particular, it hasn't been implemented for beam and threshold pruning
    - Hash cells instead of creating a complete 2d grid in [Chart.java](https://github.com/joshua-decoder/joshua/blob/master/src/joshua/decoder/chart_parser/Chart.java)
 
 - clean up joshua's logging output
@@ -30,13 +30,6 @@
    - Fix across all of the files
 
 - General code clean-up
-   - Delete packages that are no longer used
-        - all of the suffix-array-based grammar extraction code
-        - aligner
-        - prefix_tree
-        - bloomfilter_lm
-        - ✓ distributed_lm
-        - buildin_lm
    - Fold together redundant code
         - Should the lattice package be at joshua.lattice or somewhere else?
         - Where should oracle be located?  Not the top-level, presumably. 
@@ -63,4 +56,12 @@
    - ✓ use a proper UNK
 
 - ✓ get rid of SRILM
+
+- ✓ Delete packages that are no longer used
+     - ✓ all of the suffix-array-based grammar extraction code
+     - ✓ aligner
+     - ✓ prefix_tree
+     - ✓ bloomfilter_lm
+     - ✓ distributed_lm
+     - buildin_lm (keeping around)
 
