@@ -12,7 +12,7 @@ Starting the profiler is as easy as typing
 
 A graphical window will pop up that looks something like this:
 
-![jvisualvm window](images/jvisualvm.png]
+![jvisualvm window](images/jvisualvm.png)
 
 ### Cluster complications
 
@@ -35,16 +35,16 @@ Invoke the Joshua decoder on the same machine:
     
 The Joshua process will now appear in the lefthand side pane of the jvisualvm window:
 
-![jvisualvm window with Joshua process](images/jvisualvm-joshua.png]
+![jvisualvm window with Joshua process](https://raw.github.com/wiki/joshua-decoder/joshua/images/jvisualvm-joshua.png)
 
 Double-click on the process to bring up a new tab for it, and choose the Profiler tab:
 
-![jvisualvm window with Joshua process](images/jvisualvm-attached.png]
+![jvisualvm window with Joshua process](https://raw.github.com/wiki/joshua-decoder/joshua/images/jvisualvm-attached.png)
 
 From there, you can start profiling the running application, choosing to profile for either memory
 or CPU usage:
 
-![jvisualvm window with Joshua process](images/jvisualvm-activity.png]
+![jvisualvm window with Joshua process](https://raw.github.com/wiki/joshua-decoder/joshua/images/jvisualvm-activity.png)
 
 The Settings checkbox allows you to narrow the profiling in various ways, and it's also worthwhile
 looking through the other process-specific tabs.
