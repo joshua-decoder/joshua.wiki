@@ -25,7 +25,7 @@
 * Component Features
    tm_glue_0 is an indicator for the glue grammar (which contains rules like S -> S NP, and allows the decoder to just concatenate subtrees). Joshua generates prefixes for feature names: "tm_" + grammar name + "_" + feature name/index. So, tm_glue_0 refers to the first feature in the glue grammar (which is always 1 by default). This allows the decoder to learn a penalty (or preference) for using glue rules over "proper" SCFG derivations.
 
-WordPenalty see section about "Identity Rules"
+* WordPenalty see section about "Identity Rules"
 
 * Rule-level Features
 
