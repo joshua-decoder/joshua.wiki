@@ -3,10 +3,10 @@ two glue grammars are created for each non-terminal S --> (X, X) and S --> (S X,
 
 ##### Grammar Extraction Orders (Jonny)
 In the order that is according to left hand of the rules:
-- i. constituent, e.g. NN, JJ
-- ii. concat, e.g. A + B  (double concat A+B+C is too high-cost in decoding)
-- iii. CCG, e.g. A/B or A\B
-- iiii. X  (given different circumstances, see Jonny's github check-in notes, reverse engineered from SAMT)
+1. i. constituent, e.g. NN, JJ
+2. ii. concat, e.g. A + B  (double concat A+B+C is too high-cost in decoding)
+3. iii. CCG, e.g. A/B or A\B
+4. iiii. X  (given different circumstances, see Jonny's github check-in notes, reverse engineered from SAMT)
 
 In the decoding process, these grammars are treated equally and only differ by the features, e.g. ContainX= 0 or 1. And once X is involved, all its parent nodes will only possibly be X.
 
