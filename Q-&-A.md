@@ -43,10 +43,11 @@ WordPenalty see section about "Identity Rules"
 
 "WordPenalty is a feature that assigns a cost to each word generated. OOVPenalty assigns a cost to OOVRules, which are identity rules that the decoder generates for every input word in case it's not part of its known vocabulary. " - Juri
 
-##### Re-ranking (?)
-* pipeline.pl search 'rerank' will show two options, but it only re-ranks using rule-level features plus LM features etc.
+##### Re-ranking (? Courtney, Juri, Matt, Jonny ...)
+* Default in the pipeline
+pipeline.pl search 'rerank' will show two options, but it only re-ranks using rule-level features plus LM features etc.
 
 * How to add sentence-level features for re-ranking? 
-need to ask Courtney or Matt later if I can't figure it out
+
 
 
