@@ -1,5 +1,6 @@
 ##### Glue Grammars (Jonny)
 * Two glue grammars are created for each non-terminal: S --> (X, X) and S --> (S X, S X)
+* More informaiton at git@github.com:jweese/thrax.wiki.git
 
 ##### Grammar Extraction Orders (Jonny)
 * In the order that is according to left hand of the rules:
@@ -31,6 +32,9 @@
 
 ##### 'Owner' of the rule
 
+* OWNER is the "owner" of the rules in the grammar; this is used todetermine which set of phrasal features apply to the grammar's rules.  Having different owners allows different features to be applied to different grammars, and for grammars to share features across files.
+
+* Explained more in details in the joshua.config file.
 
 ##### Deletion Rules (?)
 
