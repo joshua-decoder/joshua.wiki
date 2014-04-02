@@ -10,8 +10,14 @@ iiii. X  (given different circumstances, see Jonny's github check-in notes, reve
 In the decoding process, these grammars are treated equally and only differ by the features, e.g. ContainX= 0 or 1. And once X is involved, all its parent nodes will only possibly be X.
 
 ##### MERT vs. PRO
-MERT for < 15 features; PRO is faster for a lot of features.
-more about PRO, refer to the paper "Tuning as Ranking" written by Mark Hopkins and Jonathan May
+MERT is good for < 15 features; PRO is faster for a lot of features.
+
+More about PRO, refer to the paper "Tuning as Ranking" written by Mark Hopkins and Jonathan May
+
+##### decoding space N?-best
+1)  default 300 is generally large enough to have some reasonable outputs
+
+2)  have to provide tuning data in order to make a reasonable model
 
 
 
