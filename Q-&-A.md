@@ -6,10 +6,10 @@ In the order that is according to left hand of the rules:
 1. constituent, e.g. NN, JJ
 
 
-i. constituent, e.g. NN, JJ
-2. ii. concat, e.g. A + B  (double concat A+B+C is too high-cost in decoding)
-3. iii. CCG, e.g. A/B or A\B
-4. iiii. X  (given different circumstances, see Jonny's github check-in notes, reverse engineered from SAMT)
+1. constituent, e.g. NN, JJ
+1. concat, e.g. A + B  (double concat A+B+C is too high-cost in decoding)
+1. CCG, e.g. A/B or A\B
+1. X  (given different circumstances, see Jonny's github check-in notes, reverse engineered from SAMT)
 
 In the decoding process, these grammars are treated equally and only differ by the features, e.g. ContainX= 0 or 1. And once X is involved, all its parent nodes will only possibly be X.
 
