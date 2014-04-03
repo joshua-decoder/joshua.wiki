@@ -1,4 +1,7 @@
-##### Step 1: Prepare Your Data
+##### Step 0: Install Joshua
+ 
+
+##### Step 1: Corpus Preparation
 
 * Tokenize: 
 
