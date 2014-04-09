@@ -49,4 +49,26 @@ $JOSHUA/scripts/training/split2files.pl <OUTFILELIST>
 cat <INFILE> | $JOSHUA/scripts/lowercase.perl
 ```
 
-##### Language Model Training
+#### Step 2: Word Alignment
+
+#### Step 3: Language Model Training
+
+* Sort and find Uniq sentences on the target side:
+
+```
+$JOSHUA/scripts/training/scat <INFILE> | sort -u -T $TMPDIR -S 2G 
+```
+
+```
+$JOSHUA/scripts/training/scat $YOURRUNDIR/data/train/corpus.simp | sort -u -T $TMPDIR -S 2G | gzip -9n > $YOURRUNDIR/data/train/corpus.simp.uniq
+```
+
+* Build language model:
+
+```
+$JOSHUA/bin/lmplz -o 3 -T $TMPDIR -S 2G --verbose_header --text <INFILE>
+```
+
+```
+$JOSHUA/bin/lmplz -o 3 -T $TMPDIR -S 2G --verbose_header --text $YOURRUNDIR/data/train/corpus.simp.uniq | gzip -9n > lm.gz
+```
