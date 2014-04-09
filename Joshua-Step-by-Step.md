@@ -1,7 +1,25 @@
-##### Step 0: Install Joshua
- 
+#### Step 0: Install Joshua
 
-##### Step 1: Corpus Preparation
+**\*Important\* - _Set Temporary Directory to Store Intermediate Data_**
+
+By default, Joshua and Thrax (its Hadoop component) will use /tmp/ as it temporary directory to store a lot of intermediate results, e.g. sorting large number of grammars or sorting in building language model. 
+
+For Thrax grammar extraction step, the tmp directory used is the Hadoop's tmp directory. It is set in the Hadoop configuration files. For Hadoop 2.2.0 version, add/modify the hadoop.tmp.dir variable in the configuration files (core-site.xml hdfs-site.xml in your HADOOP_HOME/etc/hadoop/ directory) as following:
+
+```
+<configuration>
+<property>
+  <name>hadoop.tmp.dir</name>
+  <value>/home/hadoop/hadoop-0.20.2/hdfs-tmp</value>
+  <description>A base for other temporary directories.</description>
+</property>
+</configuration>
+```
+
+For other versions of Hadoop, configuration files may have different names or locate at different places.
+
+
+#### Step 1: Corpus Preparation
 
 * Tokenize: 
 
