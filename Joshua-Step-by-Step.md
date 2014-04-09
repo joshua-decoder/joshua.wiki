@@ -18,7 +18,7 @@ For Thrax grammar extraction step, the tmp directory used is the Hadoop's tmp di
 <configuration>
 <property>
   <name>hadoop.tmp.dir</name>
-  <value>/home/hadoop/hadoop-0.20.2/hdfs-tmp</value>
+  <value>/home/data/tmp-hadoop</value>
   <description>A base for other temporary directories.</description>
 </property>
 </configuration>
