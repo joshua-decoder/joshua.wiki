@@ -29,7 +29,7 @@ df -h /tmp
 
 In the case that the default /tmp/ directory is not large enough (<10G or more depends on your job). You will need to manually set the temporary directory to point to a place with larger disk quota.
 
-For Thrax grammar extraction step, the tmp directory used is the Hadoop's tmp directory. It is set in the Hadoop configuration files. For Hadoop 2.2.0 version, add/modify the hadoop.tmp.dir variable in the configuration files (core-site.xml hdfs-site.xml in your HADOOP_HOME/etc/hadoop/ directory) as following:
+1) For Thrax grammar extraction step, the tmp directory used is the Hadoop's tmp directory. It is set in the Hadoop configuration files. For Hadoop 2.2.0 version, add/modify the hadoop.tmp.dir variable in the configuration files (core-site.xml hdfs-site.xml in your HADOOP_HOME/etc/hadoop/ directory) as following:
 
 ```
 <configuration>
@@ -43,6 +43,13 @@ For Thrax grammar extraction step, the tmp directory used is the Hadoop's tmp di
 
 For other versions of Hadoop, configuration files may have different names or locate at different places.
 
+2) For Joshua, you can either supplying the temporary directory manually to each command, or by supplying `--tmp` argument to the `pipeline.pl` script:
+
+```
+$JOSHUA/scripts/training/pipeline.pl \
+  ....
+  --tmp $TMPDIR
+```
 
 #### Step 1: Corpus Preparation
 
