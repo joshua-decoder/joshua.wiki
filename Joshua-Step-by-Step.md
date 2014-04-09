@@ -2,6 +2,18 @@
 
 **\*Important\* - _Set Temporary Directory to Store Intermediate Data_**
 
+**_Troubleshooting:_**
+*Joshua and Thrax will create no or empty grammar file or language model file etc if there is no enough disk space in the temporary directory. In thrax.log file, you will see error like this: *
+
+```
+Caused by: org.apache.hadoop.util.DiskChecker$DiskErrorException: Could not find any valid local directory for output/spill0.out
+
+or 
+
+Disk quota exceed.
+
+```
+
 By default, Joshua and Thrax (its Hadoop component) will use /tmp/ as it temporary directory to store a lot of intermediate results, e.g. sorting large number of grammars or sorting in building language model. 
 
 However, your server may have a disk quota on /tmp/ directory that makes it not large enough to run Joshua and Thrax. Use the command below to check the allowed space of /tmp/ directory:
